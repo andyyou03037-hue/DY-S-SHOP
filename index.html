@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DY'S SHOP</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: url('affiche.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    z-index: -1;
+}
+
+header {
+    text-align: center;
+    padding: 15px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.floating-btn {
+    position: fixed;
+    bottom: 15px;
+    left: 10px;
+    right: 10px;
+    background: #ff9800;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.info {
+    background: rgba(0,0,0,0.85);
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product {
+    background: rgba(0,0,0,0.85);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.old {
+    text-decoration: line-through;
+    color: red;
+}
+
+.new {
+    color: #00ff88;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.btn-buy {
+    background: #25D366;
+    margin-top: 10px;
+}
+
+.btn-ask {
+    background: #ff9800;
+    margin-top: 10px;
+}
+
+button {
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* notification */
+#notif {
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    background: black;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: none;
+    z-index: 1000;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>DY'S SHOP</header>
+
+<div class="floating-btn" onclick="askGeneral()">
+💬 Poser une question / Commander
+</div>
+
+<section class="hero">
+<h1>🔥 Ballons de Basketball en PROMO</h1>
+<p>Qualité • Style • Performance</p>
+</section>
+
+<section class="info">
+
+🛒 <b>Comment ça marche ?</b><br><br>
+
+🟠 <b>Bouton "Commander"</b> :  
+👉 Pour poser des questions, demander des détails ou discuter avec le vendeur<br><br>
+
+🟢 <b>Bouton "Acheter"</b> :  
+👉 Si vous êtes prêt, vous êtes directement mis en relation avec le livreur pour livraison rapide<br><br>
+
+🚚 Livraison à Cotonou & Calavi en moins de 72h<br><br>
+
+📍 Nord Bénin (Parakou) :  
+Disponible en boutique à partir du <b>20 Mai 2026</b><br><br>
+
+⚡ Stock limité — premier arrivé, premier servi !
+
+</section>
+
+<section class="products">
+
+<div class="product">
+<img src="molten.jpg" alt="Ballon Molten">
+<h3>MOLTEN FIBA GG7X</h3>
+<p>Ballon professionnel haut de gamme.</p>
+<p class="old">14 000 FCFA</p>
+<p class="new">10 000 FCFA</p>
+<button class="btn-ask" onclick="askProduct('MOLTEN FIBA GG7X')">Commander</button>
+<button class="btn-buy" onclick="buyProduct('MOLTEN FIBA GG7X')">Acheter</button>
+</div>
+
+<div class="product">
+<img src="unisport.jpg" alt="Ballon Unisport">
+<h3>UNISPORT Taille 7</h3>
+<p>Idéal pour entraînement.</p>
+<p class="old">10 000 FCFA</p>
+<p class="new">5 000 FCFA</p>
+<button class="btn-ask" onclick="askProduct('UNISPORT Taille 7')">Commander</button>
+<button class="btn-buy" onclick="buyProduct('UNISPORT Taille 7')">Acheter</button>
+</div>
+
+<div class="product">
+<img src="sport.jpg" alt="Ballon Sport">
+<h3>SPORT Taille 7</h3>
+<p>Parfait pour extérieur.</p>
+<p class="old">5 000 FCFA</p>
+<p class="new">3 000 FCFA</p>
+<button class="btn-ask" onclick="askProduct('SPORT Taille 7')">Commander</button>
+<button class="btn-buy" onclick="buyProduct('SPORT Taille 7')">Acheter</button>
+</div>
+
+<div class="product">
+<img src="yinyang.jpg" alt="Ballon Ying Yang">
+<h3>Ying Yang</h3>
+<p>Design unique.</p>
+<p class="old">20 000 FCFA</p>
+<p class="new">18 000 FCFA</p>
+<button class="btn-ask" onclick="askProduct('Ying Yang')">Commander</button>
+<button class="btn-buy" onclick="buyProduct('Ying Yang')">Acheter</button>
+</div>
+
+<div class="product">
+<img src="kobe.jpg" alt="Ballon Kobe Bryant Violet">
+<h3>Kobe Bryant Violet</h3>
+<p>Hommage à Kobe.</p>
+<p class="old">18 000 FCFA</p>
+<p class="new">16 000 FCFA</p>
+<button class="btn-ask" onclick="askProduct('Kobe Bryant')">Commander</button>
+<button class="btn-buy" onclick="buyProduct('Kobe Bryant')">Acheter</button>
+</div>
+
+</section>
+
+<div id="notif"></div>
+
+<script>
+
+// vendeur (questions)
+function askProduct(product){
+let phone="2290197250888";
+let msg="Bonjour, je veux plus d'informations sur : "+product;
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg));
+}
+
+// livreur (achat direct)
+function buyProduct(product){
+let phone="2290195051437";
+let msg="Bonjour, je veux acheter : "+product+" livraison à Cotonou";
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg));
+}
+
+// bouton général
+function askGeneral(){
+askProduct("vos produits");
+}
+
+// notifications
+let products = ["MOLTEN FIBA GG7X","UNISPORT Taille 7","SPORT Taille 7","Ying Yang","Kobe Bryant"];
+
+function showNotif(){
+let notif = document.getElementById("notif");
+let randomProduct = products[Math.floor(Math.random()*products.length)];
+
+notif.innerHTML = "⚡ Achat récent : " + randomProduct;
+notif.style.display = "block";
+
+setTimeout(()=>{
+notif.style.display = "none";
+}, 4000);
+}
+
+setInterval(showNotif, 12000);
+
+</script>
+
+</body>
+</html>
